@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZETTA SISTEM | Soluciones Tecnológicas Avanzadas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            zetta: {
+              bg: '#050811',
+              card: '#0B1221',
+              blue: '#0088FF',
+              cyan: '#00E5FF',
+              silver: '#94A3B8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #050811;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    .glass {
+      background: rgba(11, 18, 33, 0.85);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 229, 255, 0.14);
+    }
+    .zetta-gradient-text {
+      background: linear-gradient(135deg, #0088FF 0%, #00E5FF 65%, #E2E8F0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .zetta-btn-primary {
+      background: linear-gradient(135deg, #0088FF 0%, #00C8FF 100%);
+      color: #030712;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .zetta-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 229, 255, 0.45);
+    }
+    .whatsapp-btn {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .whatsapp-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.45);
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 50% 15%, rgba(0, 136, 255, 0.22) 0%, rgba(0, 229, 255, 0.08) 38%, rgba(5, 8, 17, 0) 70%);
+    }
+
+    /* Simulación de vista móvil desde PC */
+    body.mobile-preview-mode {
+      background-color: #020408;
+      padding-top: 20px;
+      padding-bottom: 40px;
+    }
+    body.mobile-preview-mode #site-wrapper {
+      max-width: 412px;
+      margin: 0 auto;
+      border: 6px solid #1E293B;
+      border-radius: 36px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background-color: #050811;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 229, 255, 0.2);
+      position: relative;
+    }
+    body.mobile-preview-mode #site-wrapper header {
+      position: sticky;
+      top: 0;
+    }
+    body.mobile-preview-mode .desktop-only-grid {
+      grid-template-columns: 1fr !important;
+    }
+    body.mobile-preview-mode .hero-title-text {
+      font-size: 2rem !important;
+      line-height: 1.15 !important;
+    }
+    body.mobile-preview-mode .nav-links-desktop {
+      display: none !important;
+    }
+    body.mobile-preview-mode #floating-wa {
+      position: sticky;
+      bottom: 16px;
+      float: right;
+      margin-right: 16px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+  <div id="site-wrapper" class="min-h-screen flex flex-col">
+    <!-- Barra de Navegación -->
+    <header class="sticky top-0 z-40 glass border-b border-cyan-500/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-18 py-3 flex items-center justify-between gap-2">
+        <!-- Marca + Logo -->
+        <a href="#inicio" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-11 h-11 rounded-full bg-black border border-cyan-400/40 flex items-center justify-center shadow-lg shadow-cyan-500/10 group-hover:scale-105 transition">
+            <svg viewBox="0 0 100 100" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 24H76L36 62H78" stroke="#0088FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M28 32H70L32 68H74" stroke="#00E5FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M24 76H72" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="44" cy="40" r="3.5" fill="#00E5FF"/>
+              <circle cx="58" cy="46" r="3.5" fill="#0088FF"/>
+              <circle cx="48" cy="56" r="3.5" fill="#FFFFFF"/>
+              <line x1="44" y1="40" x2="58" y2="46" stroke="#00E5FF" stroke-width="1.5"/>
+              <line x1="58" y1="46" x2="48" y2="56" stroke="#00E5FF" stroke-width="1.5"/>
+              <line x1="44" y1="40" x2="48" y2="56" stroke="#00E5FF" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-display font-extrabold tracking-wide text-base sm:text-lg flex items-center gap-1">
+              <span class="text-[#0088FF]">ZETTA</span>
+              <span class="text-[#00E5FF]">SISTEM</span>
+            </div>
+            <p class="text-[9px] sm:text-[10px] tracking-[0.14em] text-slate-400 uppercase font-medium">Soluciones Tecnológicas Avanzadas</p>
+          </div>
+        </a>
+
+        <!-- Enlaces Desktop -->
+        <nav class="nav-links-desktop hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#inicio" class="hover:text-cyan-400 transition">Inicio</a>
+          <a href="#servicios" class="hover:text-cyan-400 transition">Soluciones</a>
+          <a href="#demos" class="hover:text-cyan-400 transition">Demos & Videos</a>
+          <a href="#contacto" class="hover:text-cyan-400 transition">Contacto</a>
+        </nav>
+
+        <!-- Controles visibles: Switch PC / Móvil + Admin + WhatsApp -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <!-- Botón visible para alternar formato PC / Móvil -->
+          <div class="flex items-center bg-slate-900/90 border border-slate-700/80 rounded-xl p-1" title="Cambiar vista entre PC y Celular">
+            <button id="btn-view-pc" onclick="setViewportMode('pc')" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition">
+              <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">PC</span>
+            </button>
+            <button id="btn-view-mobile" onclick="setViewportMode('mobile')" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+              <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Móvil</span>
+            </button>
+          </div>
+
+          <!-- Botón WhatsApp directo en barra -->
+          <a id="nav-wa-btn" href="https://wa.me/584226321454?text=Hola%20Zetta%20Sistem,%20me%20interesa%20informaci%C3%B3n%20sobre%20sus%20sistemas" target="_blank" rel="noopener noreferrer" class="whatsapp-btn px-3 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow-md">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span class="hidden md:inline">WhatsApp</span>
+          </a>
+
+          <!-- Botón Admin -->
+          <button onclick="openAdminModal()" class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-cyan-400 flex items-center gap-1 transition" title="Editar contenido del sitio">
+            <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Editar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="relative hero-glow pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto text-center">
+        <!-- Emblema circular estilo foto de perfil -->
+        <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-6 rounded-full bg-black border-2 border-cyan-400/50 flex flex-col items-center justify-center shadow-2xl shadow-cyan-500/20">
+          <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-18 sm:h-18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 24H76L36 62H78" stroke="#0088FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 32H70L32 68H74" stroke="#00E5FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 76H72" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="44" cy="40" r="3.5" fill="#00E5FF"/>
+            <circle cx="58" cy="46" r="3.5" fill="#0088FF"/>
+            <circle cx="48" cy="56" r="3.5" fill="#FFFFFF"/>
+            <line x1="44" y1="40" x2="58" y2="46" stroke="#00E5FF" stroke-width="1.5"/>
+            <line x1="58" y1="46" x2="48" y2="56" stroke="#00E5FF" stroke-width="1.5"/>
+            <line x1="44" y1="40" x2="48" y2="56" stroke="#00E5FF" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs font-medium text-cyan-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="hero-badge">Tecnología amigable, rápida y hecha a tu medida</span>
+        </div>
+
+        <h1 id="hero-title" class="hero-title-text font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-5">
+          Impulsamos tu negocio con <span class="zetta-gradient-text">sistemas inteligentes</span> y soluciones virtuales
+        </h1>
+
+        <p id="hero-subtitle" class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+          En <strong>Zetta Sistem</strong> creamos herramientas fáciles de usar para que tengas el control total: desde sistemas de inventario y puntos de venta con facturación, hasta apps de seguridad escolar y tiendas virtuales.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a id="hero-wa-btn" href="https://wa.me/584226321454?text=Hola%20Zetta%20Sistem,%20quiero%20cotizar%20un%20sistema" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto whatsapp-btn px-7 py-3.5 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>Escríbenos por WhatsApp (0422-6321454)</span>
+          </a>
+          <a href="#servicios" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl glass hover:bg-slate-800/80 text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition">
+            <span>Explorar Soluciones</span>
+            <i data-lucide="arrow-down" class="w-4 h-4 text-cyan-400"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Servicios -->
+    <section id="servicios" class="py-14 sm:py-20 px-4 sm:px-6 border-t border-slate-800/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-cyan-400 font-semibold text-xs uppercase tracking-widest">Lo que hacemos por ti</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold mt-2 mb-3">Soluciones prácticas para crecer sin complicaciones</h2>
+          <p class="text-slate-400 text-sm sm:text-base">Diseñamos sistemas claros, rápidos y adaptados a cualquier teléfono, tablet o computadora.</p>
+        </div>
+
+        <div id="services-grid" class="desktop-only-grid grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Demos y Videos -->
+    <section id="demos" class="py-14 sm:py-20 px-4 sm:px-6 bg-slate-950/60 border-t border-slate-800/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="text-cyan-400 font-semibold text-xs uppercase tracking-widest">Demostraciones Reales</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold mt-2">Mira nuestros sistemas en acción</h2>
+          </div>
+          <a id="ig-profile-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            <span>Ver más videos en Instagram</span>
+          </a>
+        </div>
+
+        <div id="demos-grid" class="desktop-only-grid grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Contacto Amigable -->
+    <section id="contacto" class="py-14 sm:py-20 px-4 sm:px-6 border-t border-slate-800/70">
+      <div class="max-w-4xl mx-auto glass rounded-3xl p-6 sm:p-12 text-center relative overflow-hidden">
+        <div class="relative z-10">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center mx-auto mb-5 text-emerald-400">
+            <i data-lucide="headphones" class="w-7 h-7"></i>
+          </div>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold mb-3">¿Listo para digitalizar tu negocio o institución?</h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-7">
+            Cuéntanos qué necesitas —un inventario, un punto de venta con facturación, seguridad escolar o tu tienda virtual— y te asesoramos sin compromiso.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a id="contact-wa-btn" href="https://wa.me/584226321454?text=Hola%20Zetta%20Sistem,%20me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto whatsapp-btn px-8 py-4 rounded-2xl text-base flex items-center justify-center gap-2.5 shadow-xl">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Chatear ahora: 0422-6321454</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-8 px-4 border-t border-slate-800/80 text-center text-xs text-slate-500">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="font-semibold text-slate-300">ZETTA SISTEM — Soluciones Tecnológicas Avanzadas</p>
+        <p>WhatsApp Directo: <span id="footer-phone" class="text-cyan-400 font-medium">0422-6321454</span></p>
+      </div>
+    </footer>
+
+    <!-- Botón Flotante de WhatsApp siempre accesible -->
+    <a id="floating-wa" href="https://wa.me/584226321454?text=Hola%20Zetta%20Sistem,%20vengo%20de%20su%20p%C3%A1gina%20web" target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-5 z-40 whatsapp-btn px-4 py-3.5 rounded-full shadow-2xl flex items-center gap-2 text-sm border border-white/20" aria-label="Contactar por WhatsApp">
+      <i data-lucide="message-circle" class="w-5 h-5"></i>
+      <span class="font-bold">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- MODAL DE EDICIÓN -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-8 border border-cyan-500/30 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="sliders" class="w-5 h-5 text-cyan-400"></i>
+          <h3 class="font-display text-xl font-bold">Panel de Edición — Zetta Sistem</h3>
+        </div>
+        <button onclick="closeAdminModal()" class="p-2 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Pantalla de PIN -->
+      <div id="pin-screen" class="py-6 text-center max-w-sm mx-auto">
+        <p class="text-sm text-slate-300 mb-4">Ingresa tu clave de administrador para editar la página (por defecto: <code class="text-cyan-400">2026</code>)</p>
+        <input type="password" id="admin-pin-input" placeholder="••••" class="w-full text-center tracking-widest text-xl px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 outline-none mb-4" />
+        <p id="pin-error" class="text-rose-400 text-xs mb-3 hidden">Clave incorrecta. Intenta de nuevo.</p>
+        <button onclick="verifyPin()" class="w-full zetta-btn-primary py-3 rounded-xl text-sm">Desbloquear Editor</button>
+      </div>
+
+      <!-- Formulario de Edición -->
+      <div id="editor-screen" class="hidden space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Número WhatsApp (formato internacional)</label>
+            <input type="text" id="edit-wa-number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm focus:border-cyan-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Número visible en pantalla</label>
+            <input type="text" id="edit-wa-display" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm focus:border-cyan-400 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Enlace de Instagram</label>
+          <input type="text" id="edit-ig-url" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm focus:border-cyan-400 outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Subtítulo Principal</label>
+          <textarea id="edit-hero-subtitle" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm focus:border-cyan-400 outline-none"></textarea>
+        </div>
+
+        <div class="border-t border-slate-800 pt-4">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-semibold text-sm text-cyan-400">Servicios Ofrecidos</h4>
+            <button onclick="addServiceItem()" class="text-xs px-3 py-1.5 rounded-lg bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25 font-semibold">+ Agregar Servicio</button>
+          </div>
+          <div id="editor-services-list" class="space-y-3"></div>
+        </div>
+
+        <div class="border-t border-slate-800 pt-4">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-semibold text-sm text-cyan-400">Videos / Demos</h4>
+            <button onclick="addDemoItem()" class="text-xs px-3 py-1.5 rounded-lg bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25 font-semibold">+ Agregar Demo</button>
+          </div>
+          <div id="editor-demos-list" class="space-y-3"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-800">
+          <button onclick="saveChanges()" class="flex-1 zetta-btn-primary py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Guardar Cambios</span>
+          </button>
+          <button onclick="resetDefaultData()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">
+            Restaurar Original
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'zetta_sistem_site_data_v1';
+    const ADMIN_PIN = '2026';
+
+    const DEFAULT_DATA = {
+      waNumber: '584226321454',
+      waDisplay: '0422-6321454',
+      igUrl: 'https://instagram.com',
+      heroSubtitle: 'En Zetta Sistem creamos herramientas fáciles de usar para que tengas el control total: desde sistemas de inventario y puntos de venta con facturación, hasta apps de seguridad escolar y tiendas virtuales.',
+      services: [
+        {
+          icon: 'package-check',
+          title: 'Sistemas de Inventario',
+          description: 'Controla tu mercancía en tiempo real sin enredos. Conoce entradas, salidas, existencias mínimas y evita pérdidas desde tu computadora o celular.'
+        },
+        {
+          icon: 'receipt',
+          title: 'Punto de Venta (POS) y Facturación',
+          description: 'Cobra rápido, emite facturas claras y lleva el cuadre de caja diario de forma automática y organizada para tu comercio.'
+        },
+        {
+          icon: 'shield-check',
+          title: 'Apps de Seguridad para Escuelas',
+          description: 'Protección y tranquilidad para colegios y representantes con control inteligente de acceso, asistencia y notificaciones seguras.'
+        },
+        {
+          icon: 'shopping-bag',
+          title: 'Tiendas Virtuales y Ecosistemas Web',
+          description: 'Lleva tus productos a internet con catálogos interactivos, tiendas online y plataformas virtuales diseñadas para vender las 24 horas.'
+        }
+      ],
+      demos: [
+        {
+          tag: 'Inventario + POS',
+          title: 'Control de Stock y Facturación Rápida',
+          description: 'Mira cómo registrar ventas y actualizar el inventario en cuestión de segundos.',
+          url: 'https://instagram.com'
+        },
+        {
+          tag: 'Seguridad Escolar',
+          title: 'App de Control y Acceso Institucional',
+          description: 'Gestión moderna y segura pensada para instituciones educativas.',
+          url: 'https://instagram.com'
+        },
+        {
+          tag: 'Comercio Virtual',
+          title: 'Tiendas Online Adaptables a Móvil y PC',
+          description: 'Experiencia de compra fluida para que tus clientes pidan directo por WhatsApp o web.',
+          url: 'https://instagram.com'
+        }
+      ]
+    };
+
+    let siteData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(DEFAULT_DATA);
+
+    function renderSite() {
+      document.getElementById('hero-subtitle').textContent = siteData.heroSubtitle;
+      document.getElementById('footer-phone').textContent = siteData.waDisplay;
+      document.getElementById('ig-profile-link').href = siteData.igUrl;
+
+      const waBase = `https://wa.me/${siteData.waNumber}`;
+      document.getElementById('nav-wa-btn').href = `${waBase}?text=${encodeURIComponent('Hola Zetta Sistem, me interesa información sobre sus sistemas')}`;
+      document.getElementById('hero-wa-btn').href = `${waBase}?text=${encodeURIComponent('Hola Zetta Sistem, quiero cotizar un sistema')}`;
+      document.getElementById('hero-wa-btn').querySelector('span').textContent = `Escríbenos por WhatsApp (${siteData.waDisplay})`;
+      document.getElementById('contact-wa-btn').href = `${waBase}?text=${encodeURIComponent('Hola Zetta Sistem, me gustaría recibir asesoría')}`;
+      document.getElementById('contact-wa-btn').querySelector('span').textContent = `Chatear ahora: ${siteData.waDisplay}`;
+      document.getElementById('floating-wa').href = `${waBase}?text=${encodeURIComponent('Hola Zetta Sistem, vengo de su página web')}`;
+
+      // Render Servicios
+      const servicesGrid = document.getElementById('services-grid');
+      servicesGrid.innerHTML = siteData.services.map(srv => `
+        <div class="glass rounded-3xl p-6 sm:p-8 hover:border-cyan-400/40 transition group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/25 flex items-center justify-center text-cyan-400 mb-5 group-hover:scale-110 transition">
+              <i data-lucide="${srv.icon || 'cpu'}" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-2.5 text-white">${srv.title}</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">${srv.description}</p>
+          </div>
+          <a href="${waBase}?text=${encodeURIComponent('Hola Zetta Sistem, me interesa el servicio de: ' + srv.title)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-cyan-400 hover:text-cyan-300 transition">
+            <span>Consultar este sistema por WhatsApp</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      `).join('');
+
+      // Render Demos
+      const demosGrid = document.getElementById('demos-grid');
+      demosGrid.innerHTML = siteData.demos.map(demo => `
+        <div class="glass rounded-3xl p-6 flex flex-col justify-between hover:border-cyan-400/40 transition">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-blue-500/15 text-cyan-300 text-xs font-semibold mb-4">${demo.tag}</span>
+            <h3 class="font-display text-lg font-bold mb-2">${demo.title}</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">${demo.description}</p>
+          </div>
+          <a href="${demo.url || siteData.igUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-center text-white flex items-center justify-center gap-2 transition">
+            <i data-lucide="play-circle" class="w-4 h-4 text-cyan-400"></i>
+            <span>Ver demostración</span>
+          </a>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    // Cambiar vista entre PC y Móvil
+    function setViewportMode(mode) {
+      const btnPc = document.getElementById('btn-view-pc');
+      const btnMobile = document.getElementById('btn-view-mobile');
+
+      if (mode === 'mobile') {
+        document.body.classList.add('mobile-preview-mode');
+        btnMobile.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition';
+        btnPc.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+      } else {
+        document.body.classList.remove('mobile-preview-mode');
+        btnPc.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition';
+        btnMobile.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+      }
+    }
+
+    // Modal Admin
+    function openAdminModal() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+      document.getElementById('admin-modal').classList.add('flex');
+      document.getElementById('pin-screen').classList.remove('hidden');
+      document.getElementById('editor-screen').classList.add('hidden');
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('pin-error').classList.add('hidden');
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+      document.getElementById('admin-modal').classList.remove('flex');
+    }
+
+    function verifyPin() {
+      const val = document.getElementById('admin-pin-input').value.trim();
+      if (val === ADMIN_PIN) {
+        document.getElementById('pin-screen').classList.add('hidden');
+        document.getElementById('editor-screen').classList.remove('hidden');
+        populateEditor();
+      } else {
+        document.getElementById('pin-error').classList.remove('hidden');
+      }
+    }
+
+    function populateEditor() {
+      document.getElementById('edit-wa-number').value = siteData.waNumber;
+      document.getElementById('edit-wa-display').value = siteData.waDisplay;
+      document.getElementById('edit-ig-url').value = siteData.igUrl;
+      document.getElementById('edit-hero-subtitle').value = siteData.heroSubtitle;
+
+      const srvList = document.getElementById('editor-services-list');
+      srvList.innerHTML = siteData.services.map((s, idx) => `
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+          <div class="flex gap-2">
+            <input type="text" data-srv-title="${idx}" value="${s.title}" class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold" placeholder="Título del servicio" />
+            <button onclick="removeServiceItem(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-xs">Eliminar</button>
+          </div>
+          <textarea data-srv-desc="${idx}" rows="2" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs" placeholder="Descripción">${s.description}</textarea>
+        </div>
+      `).join('');
+
+      const demoList = document.getElementById('editor-demos-list');
+      demoList.innerHTML = siteData.demos.map((d, idx) => `
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+          <div class="flex gap-2">
+            <input type="text" data-demo-tag="${idx}" value="${d.tag}" class="w-1/3 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs" placeholder="Etiqueta" />
+            <input type="text" data-demo-title="${idx}" value="${d.title}" class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold" placeholder="Título" />
+            <button onclick="removeDemoItem(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-xs">Eliminar</button>
+          </div>
+          <input type="text" data-demo-url="${idx}" value="${d.url}" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs" placeholder="Link al video o reel" />
+        </div>
+      `).join('');
+    }
+
+    function addServiceItem() {
+      siteData.services.push({ icon: 'cpu', title: 'Nuevo Sistema', description: 'Descripción de tu nueva solución tecnológica.' });
+      populateEditor();
+    }
+
+    function removeServiceItem(idx) {
+      siteData.services.splice(idx, 1);
+      populateEditor();
+    }
+
+    function addDemoItem() {
+      siteData.demos.push({ tag: 'Nuevo Demo', title: 'Demostración de Sistema', description: 'Mira cómo funciona este proyecto.', url: siteData.igUrl });
+      populateEditor();
+    }
+
+    function removeDemoItem(idx) {
+      siteData.demos.splice(idx, 1);
+      populateEditor();
+    }
+
+    function saveChanges() {
+      siteData.waNumber = document.getElementById('edit-wa-number').value.trim();
+      siteData.waDisplay = document.getElementById('edit-wa-display').value.trim();
+      siteData.igUrl = document.getElementById('edit-ig-url').value.trim();
+      siteData.heroSubtitle = document.getElementById('edit-hero-subtitle').value.trim();
+
+      siteData.services = siteData.services.map((s, idx) => ({
+        ...s,
+        title: document.querySelector(`[data-srv-title="${idx}"]`).value,
+        description: document.querySelector(`[data-srv-desc="${idx}"]`).value
+      }));
+
+      siteData.demos = siteData.demos.map((d, idx) => ({
+        ...d,
+        tag: document.querySelector(`[data-demo-tag="${idx}"]`).value,
+        title: document.querySelector(`[data-demo-title="${idx}"]`).value,
+        url: document.querySelector(`[data-demo-url="${idx}"]`).value
+      }));
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+      renderSite();
+      closeAdminModal();
+    }
+
+    function resetDefaultData() {
+      siteData = structuredClone(DEFAULT_DATA);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+      renderSite();
+      populateEditor();
+    }
+
+    // Inicializar al cargar
+    renderSite();
+  </script>
+</body>
+</html>
